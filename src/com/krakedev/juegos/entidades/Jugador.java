@@ -24,6 +24,12 @@ public class Jugador {
 	public void setCartas(ArrayList<Carta> cartas) {
 		this.cartas = cartas;
 	}
+	public String getNickname() {
+		return nickname;
+	}
+	public void setNickname(String nickname) {
+		this.nickname = nickname;
+	}
 	//METODOS
 	public void recibirCarta(Carta carta) {
 		cartas.add(carta);

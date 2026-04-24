@@ -72,4 +72,34 @@ public class Juego21 {
 		}
 	}
 	
+	public ArrayList<Jugador> validarGanadores(){
+		ArrayList<Jugador> ganadores = new ArrayList<>();
+		for(Jugador jugador:jugadores) {
+			if(jugador.getPuntajeCartas() == 21) {
+				ganadores.add(jugador);
+			}
+		}
+		return ganadores;
+	}
+	
+	public ArrayList<Jugador> jugar() {
+		ArrayList<Jugador> ganadores = new ArrayList<>();
+		encerarJugadores();
+		for(int i=0;i<3;i++) {
+			repartirRonda();
+			ganadores = validarGanadores();
+			if(ganadores.size()>0) {
+				break;
+			}
+		}
+		return ganadores;
+	}
+	
+	public void encerarJugadores() {
+		for(Jugador jugador:jugadores) {
+			jugador.setCartas(new ArrayList<Carta>());
+			jugador.setPuntajeCartas(0);
+		}
+	}
+	
 }
